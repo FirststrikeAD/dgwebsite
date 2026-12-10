@@ -28,10 +28,34 @@
     font-weight:800;
     letter-spacing:.5px;
     font-size:20px;
-    margin-bottom:6px;
+    margin-bottom:10px;
   }
   .brand .g1{color:var(--green)}
   .brand .g2{color:var(--pink)}
+  .langtoggle{
+    display:flex;
+    justify-content:center;
+    gap:0;
+    margin:0 auto 18px;
+    width:fit-content;
+    border:2px solid var(--green);
+    border-radius:999px;
+    overflow:hidden;
+    background:#fff;
+  }
+  .langtoggle button{
+    border:none;
+    background:#fff;
+    color:var(--green);
+    font-weight:700;
+    font-size:14px;
+    padding:8px 22px;
+    cursor:pointer;
+  }
+  .langtoggle button.active{
+    background:var(--green);
+    color:#fff;
+  }
   .eyebrow{
     text-align:center;
     text-transform:uppercase;
@@ -168,7 +192,7 @@
   footer .brand{font-size:15px;margin-bottom:2px}
   @media print{
     body{background:#fff;padding:0}
-    .actions,.btn{display:none}
+    .actions,.btn,.langtoggle{display:none}
     .card{box-shadow:none;break-inside:avoid}
   }
 </style>
@@ -177,122 +201,143 @@
 <div class="wrap">
 
   <div class="brand"><span class="g1">DeFLYING</span> <span class="g2">GRAVITY</span></div>
-  <div class="eyebrow">For Homeowners</div>
-  <h1>Getting Your Home Ready for Photos</h1>
-  <p class="intro">Buyers decide how they feel about your home in the first few seconds online. A little prep before we arrive makes every room photograph at its best, and that means more showings and stronger offers.</p>
+
+  <div class="langtoggle" role="group" aria-label="Language">
+    <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+    <button id="btn-es" onclick="setLang('es')">Español</button>
+  </div>
+
+  <div class="eyebrow" data-en="For Homeowners" data-es="Para propietarios">For Homeowners</div>
+  <h1 data-en="Getting Your Home Ready for Photos" data-es="Cómo preparar tu casa para las fotos">Getting Your Home Ready for Photos</h1>
+  <p class="intro" data-en="Buyers decide how they feel about your home in the first few seconds online. A little prep before we arrive makes every room photograph at its best, and that means more showings and stronger offers." data-es="Los compradores se forman una impresión de tu casa en los primeros segundos en línea. Un poco de preparación antes de que lleguemos hace que cada habitación se vea en su mejor versión en las fotos, y eso significa más visitas y mejores ofertas.">Buyers decide how they feel about your home in the first few seconds online. A little prep before we arrive makes every room photograph at its best, and that means more showings and stronger offers.</p>
 
   <div class="actions">
-    <button class="btn primary" onclick="window.print()">Print the checklist</button>
-    <a class="btn" href="#checklist">Start the checklist</a>
+    <button class="btn primary" onclick="window.print()" data-en="Print the checklist" data-es="Imprimir la lista">Print the checklist</button>
+    <a class="btn" href="#checklist" data-en="Start the checklist" data-es="Empezar la lista">Start the checklist</a>
   </div>
 
   <div class="card" id="checklist">
-    <h2>The Photo Ready Checklist</h2>
-    <p class="sub">Work through it room by room and check things off as you go.</p>
+    <h2 data-en="The Photo Ready Checklist" data-es="La lista para dejar tu casa lista">The Photo Ready Checklist</h2>
+    <p class="sub" data-en="Work through it room by room and check things off as you go." data-es="Repásala habitación por habitación y marca cada cosa al terminarla.">Work through it room by room and check things off as you go.</p>
 
-    <div class="quickwin"><strong>Short on time?</strong> Start with these three: clear every counter, make the beds, and hide the cords. They make the biggest difference in photos.</div>
+    <div class="quickwin"><strong data-en="Short on time?" data-es="¿Poco tiempo?">Short on time?</strong> <span data-en="Start with these three: clear every counter, make the beds, and hide the cords. They make the biggest difference in photos." data-es="Empieza con estas tres cosas: despeja todas las encimeras, haz las camas y esconde los cables. Son las que más se notan en las fotos.">Start with these three: clear every counter, make the beds, and hide the cords. They make the biggest difference in photos.</span></div>
 
-    <div class="group-title"><span>Outside</span><span class="progress" id="prog-out">0 of 9 done</span></div>
+    <div class="group-title"><span data-en="Outside" data-es="Exterior">Outside</span><span class="progress" id="prog-out">0 of 9 done</span></div>
     <ul class="check" data-group="out">
-      <li><label><input type="checkbox"><span>Move cars to the street so the driveway and garage are clear</span></label></li>
-      <li><label><input type="checkbox"><span>Put trash and recycling cans out of sight</span></label></li>
-      <li><label><input type="checkbox"><span>Sweep the walkway, porch, and driveway</span></label></li>
-      <li><label><input type="checkbox"><span>Pull weeds and tidy up the flower beds</span></label></li>
-      <li><label><input type="checkbox"><span>Mow the lawn, trim the shrubs, and rake up leaves</span></label></li>
-      <li><label><input type="checkbox"><span>Coil up the garden hose and put it away</span></label></li>
-      <li><label><input type="checkbox"><span>Wipe down and arrange the patio furniture</span></label></li>
-      <li><label><input type="checkbox"><span>Put away kids' toys and pet toys</span></label></li>
-      <li><label><input type="checkbox"><span>Clear pool toys out of the pool and open the patio umbrellas</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Move cars to the street so the driveway and garage are clear" data-es="Estaciona los carros en la calle para que la entrada y el garaje queden despejados">Move cars to the street so the driveway and garage are clear</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Put trash and recycling cans out of sight" data-es="Guarda los botes de basura y reciclaje fuera de la vista">Put trash and recycling cans out of sight</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Sweep the walkway, porch, and driveway" data-es="Barre la acera, el porche y la entrada">Sweep the walkway, porch, and driveway</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Pull weeds and tidy up the flower beds" data-es="Arranca la maleza y arregla las áreas de flores y plantas">Pull weeds and tidy up the flower beds</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Mow the lawn, trim the shrubs, and rake up leaves" data-es="Corta el césped, poda los arbustos y recoge las hojas">Mow the lawn, trim the shrubs, and rake up leaves</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Coil up the garden hose and put it away" data-es="Enrolla la manguera y guárdala">Coil up the garden hose and put it away</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Wipe down and arrange the patio furniture" data-es="Limpia y acomoda los muebles del patio">Wipe down and arrange the patio furniture</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Put away kids' toys and pet toys" data-es="Guarda los juguetes de los niños y de las mascotas">Put away kids' toys and pet toys</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Clear pool toys out of the pool and open the patio umbrellas" data-es="Saca los juguetes de la piscina y abre las sombrillas del patio">Clear pool toys out of the pool and open the patio umbrellas</span></label></li>
     </ul>
 
-    <div class="group-title"><span>Inside</span><span class="progress" id="prog-in">0 of 11 done</span></div>
+    <div class="group-title"><span data-en="Inside" data-es="Interior">Inside</span><span class="progress" id="prog-in">0 of 11 done</span></div>
     <ul class="check" data-group="in">
-      <li><label><input type="checkbox"><span>Sweep and mop the floors, clean the windows, and dust</span></label></li>
-      <li><label><input type="checkbox"><span>Tuck clutter into drawers, closets, or the garage</span></label></li>
-      <li><label><input type="checkbox"><span>Take up small rugs and loose towels so floors show</span></label></li>
-      <li><label><input type="checkbox"><span>Clear counters, vanities, dressers, and nightstands of personal items</span></label></li>
-      <li><label><input type="checkbox"><span>Make every bed and straighten the curtains</span></label></li>
-      <li><label><input type="checkbox"><span>Put bathroom toiletries out of sight</span></label></li>
-      <li><label><input type="checkbox"><span>Hide the trash cans in the kitchen and bathrooms</span></label></li>
-      <li><label><input type="checkbox"><span>Pick up kids' toys and pet toys</span></label></li>
-      <li><label><input type="checkbox"><span>Plan a spot for pets during the shoot, like a crate or the garage</span></label></li>
-      <li><label><input type="checkbox"><span>Swap out any burnt out light bulbs</span></label></li>
-      <li><label><input type="checkbox"><span>Tuck away visible cords and chargers</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Sweep and mop the floors, clean the windows, and dust" data-es="Barre y trapea los pisos, limpia las ventanas y quita el polvo">Sweep and mop the floors, clean the windows, and dust</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Tuck clutter into drawers, closets, or the garage" data-es="Guarda el desorden en cajones, clósets o el garaje">Tuck clutter into drawers, closets, or the garage</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Take up small rugs and loose towels so floors show" data-es="Levanta las alfombras pequeñas y las toallas sueltas para que se vean los pisos">Take up small rugs and loose towels so floors show</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Clear counters, vanities, dressers, and nightstands of personal items" data-es="Despeja encimeras, tocadores, cómodas y mesas de noche de artículos personales">Clear counters, vanities, dressers, and nightstands of personal items</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Make every bed and straighten the curtains" data-es="Haz todas las camas y endereza las cortinas">Make every bed and straighten the curtains</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Put bathroom toiletries out of sight" data-es="Guarda los artículos de higiene del baño fuera de la vista">Put bathroom toiletries out of sight</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Hide the trash cans in the kitchen and bathrooms" data-es="Esconde los botes de basura de la cocina y los baños">Hide the trash cans in the kitchen and bathrooms</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Pick up kids' toys and pet toys" data-es="Recoge los juguetes de los niños y de las mascotas">Pick up kids' toys and pet toys</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Plan a spot for pets during the shoot, like a crate or the garage" data-es="Prepara un lugar para las mascotas durante la sesión, como una jaula o el garaje">Plan a spot for pets during the shoot, like a crate or the garage</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Swap out any burnt out light bulbs" data-es="Cambia los focos fundidos">Swap out any burnt out light bulbs</span></label></li>
+      <li><label><input type="checkbox"><span data-en="Tuck away visible cords and chargers" data-es="Esconde los cables y cargadores visibles">Tuck away visible cords and chargers</span></label></li>
     </ul>
   </div>
 
   <div class="card">
-    <div class="eyebrow" style="text-align:left">On Shoot Day</div>
-    <h2>What We Handle, and What We Can't</h2>
-    <p class="sub">So there are no surprises when we walk in.</p>
+    <div class="eyebrow" style="text-align:left" data-en="On Shoot Day" data-es="El día de la sesión">On Shoot Day</div>
+    <h2 data-en="What We Handle, and What We Can't" data-es="Lo que hacemos nosotros, y lo que no podemos hacer">What We Handle, and What We Can't</h2>
+    <p class="sub" data-en="So there are no surprises when we walk in." data-es="Para que no haya sorpresas cuando lleguemos.">So there are no surprises when we walk in.</p>
     <div class="twocol">
       <div>
-        <div class="group-title"><span>We take care of</span></div>
+        <div class="group-title"><span data-en="We take care of" data-es="Nos encargamos de">We take care of</span></div>
         <ul class="plain yes">
-          <li>A quick walk through with you to confirm the must have shots</li>
-          <li>Final touches in the first few minutes, like fluffing pillows and turning on lights</li>
-          <li>Setting blinds and lighting for the best exposure</li>
-          <li>Closing toilet lids before bathroom photos</li>
-          <li>Every drone flight, flown by an FAA certified drone pilot</li>
+          <li data-en="A quick walk through with you to confirm the must have shots" data-es="Un recorrido rápido contigo para confirmar las tomas que no pueden faltar">A quick walk through with you to confirm the must have shots</li>
+          <li data-en="Final touches in the first few minutes, like fluffing pillows and turning on lights" data-es="Los toques finales en los primeros minutos, como acomodar cojines y encender las luces">Final touches in the first few minutes, like fluffing pillows and turning on lights</li>
+          <li data-en="Setting blinds and lighting for the best exposure" data-es="Ajustar persianas e iluminación para la mejor exposición">Setting blinds and lighting for the best exposure</li>
+          <li data-en="Closing toilet lids before bathroom photos" data-es="Cerrar las tapas de los inodoros antes de las fotos del baño">Closing toilet lids before bathroom photos</li>
+          <li data-en="Every drone flight, flown by an FAA certified drone pilot" data-es="Cada vuelo de dron, volado por un piloto de drones certificado por la FAA">Every drone flight, flown by an FAA certified drone pilot</li>
         </ul>
       </div>
       <div>
-        <div class="group-title"><span>We're not able to</span></div>
+        <div class="group-title"><span data-en="We're not able to" data-es="No podemos">We're not able to</span></div>
         <ul class="plain no">
-          <li>Move or rearrange furniture and belongings</li>
-          <li>Make beds, clean, dust, or declutter</li>
-          <li>Move or handle pets or pet items</li>
-          <li>Handle personal items like toiletries and toothbrushes</li>
+          <li data-en="Move or rearrange furniture and belongings" data-es="Mover o reacomodar muebles y pertenencias">Move or rearrange furniture and belongings</li>
+          <li data-en="Make beds, clean, dust, or declutter" data-es="Hacer camas, limpiar, quitar el polvo o despejar">Make beds, clean, dust, or declutter</li>
+          <li data-en="Move or handle pets or pet items" data-es="Mover o manejar mascotas o sus artículos">Move or handle pets or pet items</li>
+          <li data-en="Handle personal items like toiletries and toothbrushes" data-es="Manipular artículos personales como productos de higiene y cepillos de dientes">Handle personal items like toiletries and toothbrushes</li>
         </ul>
-        <p class="note">This is an insurance matter. We are not able to clean or move personal property, which is why the checklist above matters so much.</p>
+        <p class="note" data-en="This is an insurance matter. We are not able to clean or move personal property, which is why the checklist above matters so much." data-es="Es una cuestión de seguro. No podemos limpiar ni mover propiedad personal, por eso la lista de arriba es tan importante.">This is an insurance matter. We are not able to clean or move personal property, which is why the checklist above matters so much.</p>
       </div>
     </div>
   </div>
 
   <div class="card">
-    <div class="eyebrow" style="text-align:left">Good to Know</div>
-    <h2>A Few Tips From Behind the Camera</h2>
+    <div class="eyebrow" style="text-align:left" data-en="Good to Know" data-es="Es bueno saberlo">Good to Know</div>
+    <h2 data-en="A Few Tips From Behind the Camera" data-es="Algunos consejos desde detrás de la cámara">A Few Tips From Behind the Camera</h2>
     <div class="tip">
-      <h3>Keep shoot day clear</h3>
-      <p>Try not to schedule cleaners, landscapers, or other services on photo day. A quiet house photographs faster and better.</p>
+      <h3 data-en="Keep shoot day clear" data-es="Deja el día de la sesión libre">Keep shoot day clear</h3>
+      <p data-en="Try not to schedule cleaners, landscapers, or other services on photo day. A quiet house photographs faster and better." data-es="Procura no programar limpieza, jardinería u otros servicios el día de las fotos. Una casa tranquila se fotografía más rápido y mejor.">Try not to schedule cleaners, landscapers, or other services on photo day. A quiet house photographs faster and better.</p>
     </div>
     <div class="tip">
-      <h3>Need a fast hiding spot?</h3>
-      <p>The laundry room and garage are your best friends. After that, closets and under the beds.</p>
+      <h3 data-en="Need a fast hiding spot?" data-es="¿Necesitas un escondite rápido?">Need a fast hiding spot?</h3>
+      <p data-en="The laundry room and garage are your best friends. After that, closets and under the beds." data-es="El cuarto de lavado y el garaje son tus mejores aliados. Después, los clósets y debajo de las camas.">The laundry room and garage are your best friends. After that, closets and under the beds.</p>
     </div>
     <div class="tip">
-      <h3>If it's in the room, it's in the photo</h3>
-      <p>Anything left out will show up online. Put away valuables and anything personal you do not want buyers to see.</p>
+      <h3 data-en="If it's in the room, it's in the photo" data-es="Si está en la habitación, sale en la foto">If it's in the room, it's in the photo</h3>
+      <p data-en="Anything left out will show up online. Put away valuables and anything personal you do not want buyers to see." data-es="Todo lo que dejes fuera aparecerá en línea. Guarda los objetos de valor y todo lo personal que no quieras que los compradores vean.">Anything left out will show up online. Put away valuables and anything personal you do not want buyers to see.</p>
     </div>
     <div class="tip">
-      <h3>A quick word on pets</h3>
-      <p>Have pets crated or in the garage while we shoot, and put bowls, beds, and toys out of sight. It keeps them safe and the photos clean.</p>
+      <h3 data-en="A quick word on pets" data-es="Un consejo rápido sobre las mascotas">A quick word on pets</h3>
+      <p data-en="Have pets crated or in the garage while we shoot, and put bowls, beds, and toys out of sight. It keeps them safe and the photos clean." data-es="Ten a las mascotas en una jaula o en el garaje mientras fotografiamos, y guarda sus platos, camas y juguetes fuera de la vista. Así están seguras y las fotos quedan limpias.">Have pets crated or in the garage while we shoot, and put bowls, beds, and toys out of sight. It keeps them safe and the photos clean.</p>
     </div>
   </div>
 
   <div class="card cta">
-    <h2>Questions Before Your Shoot?</h2>
-    <p>Text or call us and a real person will help you get ready.</p>
+    <h2 data-en="Questions Before Your Shoot?" data-es="¿Preguntas antes de tu sesión?">Questions Before Your Shoot?</h2>
+    <p data-en="Text or call us and a real person will help you get ready." data-es="Envíanos un mensaje o llámanos y una persona real te ayudará a prepararte.">Text or call us and a real person will help you get ready.</p>
     <a class="phone" href="tel:+18636044376">(863) 604-4376</a>
     <div class="actions" style="margin-top:18px;margin-bottom:0">
-      <a class="btn primary" href="https://book.deflyinggravity.com">Book your shoot at book.deflyinggravity.com</a>
+      <a class="btn primary" href="https://book.deflyinggravity.com" data-en="Book your shoot at book.deflyinggravity.com" data-es="Reserva tu sesión en book.deflyinggravity.com">Book your shoot at book.deflyinggravity.com</a>
     </div>
   </div>
 
   <footer>
     <div class="brand"><span class="g1">DeFLYING</span> <span class="g2">GRAVITY</span></div>
-    <div>Listing photos and video in Metro Atlanta. Photos back the next day.</div>
+    <div data-en="Listing photos and video in Metro Atlanta. Photos back the next day." data-es="Fotos y video de propiedades en Metro Atlanta. Fotos listas al día siguiente.">Listing photos and video in Metro Atlanta. Photos back the next day.</div>
     <div>© 2026 DeFLYING GRAVITY</div>
   </footer>
 
 </div>
 
 <script>
+  var currentLang = 'en';
+  function progressText(done, total){
+    return currentLang === 'es' ? (done + ' de ' + total + ' listo') : (done + ' of ' + total + ' done');
+  }
   function updateProgress(group){
     var boxes = document.querySelectorAll('ul.check[data-group="' + group + '"] input[type=checkbox]');
     var done = 0;
     boxes.forEach(function(b){ if(b.checked) done++; });
-    document.getElementById('prog-' + group).textContent = done + ' of ' + boxes.length + ' done';
+    document.getElementById('prog-' + group).textContent = progressText(done, boxes.length);
+  }
+  function setLang(lang){
+    currentLang = lang;
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      el.textContent = el.getAttribute('data-' + lang);
+    });
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-es').classList.toggle('active', lang === 'es');
+    updateProgress('out');
+    updateProgress('in');
   }
   document.querySelectorAll('ul.check input[type=checkbox]').forEach(function(b){
     b.addEventListener('change', function(){
