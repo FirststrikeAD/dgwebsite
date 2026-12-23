@@ -20,20 +20,26 @@ jobs:
           if "<h3>Refunds</h3>" in text:
               print("Refunds item already present; nothing to do.")
               sys.exit(0)
-          pattern = re.compile(r'(?P<indent>[ \t]*)<div class="policy-item">\s*<h3>Pricing</h3>\s*<p>.*?</p>\s*</div>', re.DOTALL)
+          pattern = re.compile(r'(?P<indent>[ \t]*)(?P<divtag><div[^>]*class="[^"]*policy-item[^"]*"[^>]*>)\s*<h3[^>]*>Pricing</h3>\s*<p[^>]*>.*?</p>\s*</div>', re.DOTALL)
           matches = list(pattern.finditer(text))
           if len(matches) != 1:
               print(f"Expected exactly 1 Pricing policy item, found {len(matches)}")
+              print("policy-item occurrences:", text.count("policy-item"))
+              print("Pricing occurrences:", text.count("Pricing"))
+              idx = text.find("Pricing")
+              print("Context around first Pricing:")
+              print(repr(text[max(0, idx-600):idx+600]))
               sys.exit(1)
           m = matches[0]
           block = m.group(0)
           div_indent = m.group("indent")
-          inner_match = re.search(r'\s*<h3>Pricing</h3>', block)
-          inner = inner_match.group(0)[: -len("<h3>Pricing</h3>")] if inner_match else div_indent + "  "
+          divtag = m.group("divtag")
+          inner_search = re.search(r'(\s*)<h3', block)
+          inner = inner_search.group(1) if inner_search else div_indent + "  "
           if "\n" not in inner:
               inner = div_indent + "  "
           new_item = (
-              f"\n{div_indent}<div class=\"policy-item\">\n"
+              f"\n{div_indent}{divtag}\n"
               f"{inner}<h3>Refunds</h3>\n"
               f"{inner}<p>All sales are final. We do not offer refunds on shoots, packages, or prepaid credit.</p>\n"
               f"{div_indent}</div>"
